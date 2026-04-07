@@ -8,115 +8,37 @@ const { createApp, ref, computed, onMounted, onUnmounted } = Vue
 // src: 本地路径，例如 'assets/photos/01.jpg'
 // 若 src 留空，显示渐变色占位图
 // size: 'normal' | 'wide' | 'tall' | 'big'
-const photos = [
-  { src: 'assets/photos/01.jpg', alt: '敦煌', size: 'big',   bg: 'linear-gradient(135deg,#E8A598,#A8B5C5)' },
-  { src: 'assets/photos/02.jpg', alt: '北野', size: 'normal',bg: 'linear-gradient(135deg,#B5C9B7,#C4A882)' },
-  { src: 'assets/photos/03.jpg', alt: '云南', size: 'normal',bg: 'linear-gradient(135deg,#A8B5C5,#D4B5C8)' },
-  { src: 'assets/photos/04.jpg', alt: '兰州', size: 'wide',  bg: 'linear-gradient(135deg,#C4A882,#E8A598)' },
-  { src: 'assets/photos/05.jpg', alt: '盘锦', size: 'normal',bg: 'linear-gradient(135deg,#D4B5C8,#B5C9B7)' },
-  { src: 'assets/photos/06.jpg', alt: '甘孜', size: 'tall',bg: 'linear-gradient(135deg,#A8C5B5,#A8B5C5)' },
-  { src: 'assets/photos/07.jpg', alt: '天津', size: 'tall',  bg: 'linear-gradient(135deg,#E8A598,#D4B5C8)' },
-  { src: 'assets/photos/08.jpg', alt: '鸟巢', size: 'normal', bg: 'linear-gradient(135deg,#B5C9B7,#A8C5B5)' },
-  { src: 'assets/photos/09.jpg', alt: '20岁', size: 'normal', bg: 'linear-gradient(135deg,#B5C9B7,#A8C5B5)' },
-  { src: 'assets/photos/10.jpg', alt: '济南', size: 'normal', bg: 'linear-gradient(135deg,#B5C9B7,#A8C5B5)' },
+const photosMeta = [
+  { src: 'assets/photos/01.jpg', size: 'big',   bg: 'linear-gradient(135deg,#E8A598,#A8B5C5)' },
+  { src: 'assets/photos/02.jpg', size: 'normal',bg: 'linear-gradient(135deg,#B5C9B7,#C4A882)' },
+  { src: 'assets/photos/03.jpg', size: 'normal',bg: 'linear-gradient(135deg,#A8B5C5,#D4B5C8)' },
+  { src: 'assets/photos/04.jpg', size: 'wide',  bg: 'linear-gradient(135deg,#C4A882,#E8A598)' },
+  { src: 'assets/photos/05.jpg', size: 'normal',bg: 'linear-gradient(135deg,#D4B5C8,#B5C9B7)' },
+  { src: 'assets/photos/06.jpg', size: 'tall',  bg: 'linear-gradient(135deg,#A8C5B5,#A8B5C5)' },
+  { src: 'assets/photos/07.jpg', size: 'tall',  bg: 'linear-gradient(135deg,#E8A598,#D4B5C8)' },
+  { src: 'assets/photos/08.jpg', size: 'normal',bg: 'linear-gradient(135deg,#B5C9B7,#A8C5B5)' },
+  { src: 'assets/photos/09.jpg', size: 'normal',bg: 'linear-gradient(135deg,#B5C9B7,#A8C5B5)' },
+  { src: 'assets/photos/10.jpg', size: 'normal',bg: 'linear-gradient(135deg,#B5C9B7,#A8C5B5)' },
 ]
 
 // --- 舞蹈视频列表 ---
-// src:      本地视频路径，例如 'assets/videos/dance01.mp4'
-// thumb:    封面图路径，例如 'assets/photos/cover01.jpg'（留空则用渐变色）
-//           本地视频的 thumb 同时作为 video 标签的 poster 属性
-// link:     微信视频号分享链接（有 link 则点击跳转，无 link 则直接播放本地视频）
-// platform: 平台名称显示在封面上
-
-const videos = [
-  {
-    src:      '',
-    thumb:    'assets/photos/dance01.jpg',  // 填写封面图路径，例如 'assets/photos/dance_cover1.jpg'
-    link:     'https://weixin.qq.com/sph/AEwtQcByHg',
-    platform: '微信视频号',
-    bg:       'linear-gradient(135deg,#E8A598,#C4A882)',
-    title:    '陶女',
-    desc:     '洪天舞蹈团专场晚会-独舞',
-  },
-  {
-    src:      '',
-    thumb:    'assets/photos/dance02.jpg',  // 填写封面图路径
-    link:     'https://weixin.qq.com/sph/AJ4G2hYuud',
-    platform: '微信视频号',
-    bg:       'linear-gradient(135deg,#A8B5C5,#D4B5C8)',
-    title:    '汉唐',
-    desc:     '北京舞蹈学院玉兰班-原创群舞',
-  },
-  {
-    src:      '',
-    thumb:    'assets/photos/dance03.jpg',  // 填写封面图路径，会同时作为视频的 poster
-    link:     'https://weixin.qq.com/sph/AEoIlxcIRP',
-    platform: '微信视频号',
-    bg:       'linear-gradient(135deg,#B5C9B7,#A8C5B5)',
-    title:    '汉族',
-    desc:     '北京理工大学法学院毕业晚会-三人群舞',
-  },
-  {
-    src:      '',
-    thumb:    'assets/photos/dance04.jpg',  // 填写封面图路径，会同时作为视频的 poster
-    link:     'https://weixin.qq.com/sph/AT7gsAl2iR',
-    platform: '微信视频号',
-    bg:       'linear-gradient(135deg,#B5C9B7,#A8C5B5)',
-    title:    '傣族',
-    desc:     '北京理工大学大学道晚会-三人群舞',
-  },
-  {
-    src:      '',
-    thumb:    'assets/photos/dance05.jpg',  // 填写封面图路径，会同时作为视频的 poster
-    link:     'https://weixin.qq.com/sph/AT0igaFNWc',
-    platform: '微信视频号',
-    bg:       'linear-gradient(135deg,#B5C9B7,#A8C5B5)',
-    title:    '古典舞',
-    desc:     '北京理工大学深秋歌会-群舞',
-  },
-  {
-    src:      '',
-    thumb:    'assets/photos/dance06.jpg',  // 填写封面图路径，会同时作为视频的 poster
-    link:     'http://xhslink.com/o/6zCJQLX4bJj',
-    platform: '小红书',
-    bg:       'linear-gradient(135deg,#B5C9B7,#A8C5B5)',
-    title:    '现代舞',
-    desc:     '北京大学生舞蹈比赛-群舞',
-  },
-  {
-    src:      '',
-    thumb:    'assets/photos/dance07.jpg',  // 填写封面图路径，会同时作为视频的 poster
-    link:     'http://xhslink.com/o/3Qs9g4GcUxu',
-    platform: '小红书',
-    bg:       'linear-gradient(135deg,#B5C9B7,#A8C5B5)',
-    title:    '傣族',
-    desc:     '北京理工大学2025级新生晚会-独舞',
-  },
-  {
-    src:      '',
-    thumb:    'assets/photos/dance08.jpg',  // 填写封面图路径，会同时作为视频的 poster
-    link:     'http://xhslink.com/o/4CdBwrh9Dbo',
-    platform: '小红书',
-    bg:       'linear-gradient(135deg,#B5C9B7,#A8C5B5)',
-    title:    '海阳秧歌',
-    desc:     '北京理工大学歌咏一二·九晚会-群舞',
-  },
-  {
-    src:      '',
-    thumb:    'assets/photos/dance09.jpg',  // 填写封面图路径，会同时作为视频的 poster
-    link:     'https://v.douyin.com/_CYkKuUTKrw/ 02/07 ipQ:/ e@O.Kj',
-    platform: '抖音',
-    bg:       'linear-gradient(135deg,#B5C9B7,#A8C5B5)',
-    title:    '敦煌',
-    desc:     '北京理工大学歌咏纪念五四运动舞蹈比赛-原创群舞',
-  },
+const videosMeta = [
+  { src: '', thumb: 'assets/photos/dance01.jpg', link: 'https://weixin.qq.com/sph/AEwtQcByHg', platform: '微信视频号', bg: 'linear-gradient(135deg,#E8A598,#C4A882)' },
+  { src: '', thumb: 'assets/photos/dance02.jpg', link: 'https://weixin.qq.com/sph/AJ4G2hYuud', platform: '微信视频号', bg: 'linear-gradient(135deg,#A8B5C5,#D4B5C8)' },
+  { src: '', thumb: 'assets/photos/dance03.jpg', link: 'https://weixin.qq.com/sph/AEoIlxcIRP', platform: '微信视频号', bg: 'linear-gradient(135deg,#B5C9B7,#A8C5B5)' },
+  { src: '', thumb: 'assets/photos/dance04.jpg', link: 'https://weixin.qq.com/sph/AT7gsAl2iR', platform: '微信视频号', bg: 'linear-gradient(135deg,#B5C9B7,#A8C5B5)' },
+  { src: '', thumb: 'assets/photos/dance05.jpg', link: 'https://weixin.qq.com/sph/AT0igaFNWc', platform: '微信视频号', bg: 'linear-gradient(135deg,#B5C9B7,#A8C5B5)' },
+  { src: '', thumb: 'assets/photos/dance06.jpg', link: 'http://xhslink.com/o/6zCJQLX4bJj',    platform: '小红书',     bg: 'linear-gradient(135deg,#B5C9B7,#A8C5B5)' },
+  { src: '', thumb: 'assets/photos/dance07.jpg', link: 'http://xhslink.com/o/3Qs9g4GcUxu',    platform: '小红书',     bg: 'linear-gradient(135deg,#B5C9B7,#A8C5B5)' },
+  { src: '', thumb: 'assets/photos/dance08.jpg', link: 'http://xhslink.com/o/4CdBwrh9Dbo',    platform: '小红书',     bg: 'linear-gradient(135deg,#B5C9B7,#A8C5B5)' },
+  { src: '', thumb: 'assets/photos/dance09.jpg', link: 'https://v.douyin.com/_CYkKuUTKrw/ 02/07 ipQ:/ e@O.Kj', platform: '抖音', bg: 'linear-gradient(135deg,#B5C9B7,#A8C5B5)' },
 ]
 
 // --- 社交媒体 ---
-const socials = [
-  { icon: '📕小红书', name: 'Zzz',    url: 'https://xhslink.com/m/1W1Fdq4PL3l' },         // 替换为你的小红书主页链接
-  { icon: '🎶抖音', name: 'Anqi.' },
-  { icon: '✉️电话', name: '13552008048' },
+const socialsMeta = [
+  { icon: '📕', url: 'https://xhslink.com/m/1W1Fdq4PL3l' },
+  { icon: '🎶', url: 'https://v.douyin.com/CLbswi1o8X0/' },
+  { icon: '✉️', url: '' },
 ]
 
 // ================================================
@@ -197,7 +119,7 @@ const i18n = {
       sub:   '生活不只一面，热爱没有边界',
       items: [
         { icon: '💃', name: '舞蹈',   desc: '中国舞 民族舞',  color: '#E8A598' },
-        { icon: '📷', name: '摄影',   desc: '用镜头捕捉美好瞬间',          color: '#A8B5C5' },
+        { icon: '📷', name: '摄影/剪辑',   desc: '用镜头捕捉美好瞬间',          color: '#A8B5C5' },
         { icon: '✈️', name: '旅行',   desc: '探索不同城市与文化，在路上找到灵感与自己',        color: '#B5C9B7' },
         { icon: '🎵', name: '音乐',   desc: '钢琴九级 ',          color: '#C4A882' },
         { icon: '📚', name: '阅读',   desc: '喜欢看点动物小说',      color: '#D4B5C8' },
@@ -208,6 +130,46 @@ const i18n = {
       connect: '社交媒体',
       rights:  '保留所有权利',
     },
+    photos: [
+      '敦煌', '北野', '云南', '兰州', '盘锦', '甘孜', '天津', '鸟巢', '20岁', '济南',
+    ],
+    videos: [
+      { title: '陶女',     desc: '洪天舞蹈团专场晚会-独舞' },
+      { title: '汉唐',     desc: '北京舞蹈学院玉兰班-原创群舞' },
+      { title: '汉族',     desc: '北京理工大学法学院毕业晚会-三人群舞' },
+      { title: '傣族',     desc: '北京理工大学大学道晚会-三人群舞' },
+      { title: '古典舞',   desc: '北京理工大学深秋歌会-群舞' },
+      { title: '现代舞',   desc: '北京大学生舞蹈比赛-群舞' },
+      { title: '傣族',     desc: '北京理工大学2025级新生晚会-独舞' },
+      { title: '海阳秧歌', desc: '北京理工大学歌咏一二·九晚会-群舞' },
+      { title: '敦煌',     desc: '北京理工大学歌咏纪念五四运动舞蹈比赛-原创群舞' },
+    ],
+    socials: [
+      { label: '小红书', name: 'Zzz' },
+      { label: '抖音',   name: 'Anqi.' },
+      { label: '电话',   name: '13552008048' },
+    ],
+  },
+  en: {
+    photos: [
+      'Dunhuang', 'Kitano', 'Yunnan', 'Lanzhou', 'Panjin', 'Garzê', 'Tianjin', 'Bird\'s Nest', 'Age 20', 'Jinan',
+    ],
+    videos: [
+      { title: 'Tao Nü',          desc: 'Hongtian Dance Company Gala — Solo' },
+      { title: 'Han-Tang',        desc: 'BDA Yulan Class — Original Group Dance' },
+      { title: 'Han Ethnic',      desc: 'BIT Law School Graduation Gala — Trio' },
+      { title: 'Dai Ethnic',      desc: 'BIT University Road Gala — Trio' },
+      { title: 'Classical Dance', desc: 'BIT Deep Autumn Concert — Group Dance' },
+      { title: 'Modern Dance',    desc: 'Beijing College Dance Competition — Group Dance' },
+      { title: 'Dai Ethnic',      desc: 'BIT 2025 Freshman Gala — Solo' },
+      { title: 'Haiyang Yangko',  desc: 'BIT December 9th Singing Gala — Group Dance' },
+      { title: 'Dunhuang',        desc: 'BIT May 4th Commemoration Dance Competition — Original Group Dance' },
+    ],
+    socials: [
+      { label: 'Xiaohongshu', name: 'Zzz' },
+      { label: 'Douyin',      name: 'Anqi.' },
+      { label: 'Phone',       name: '13552008048' },
+    ],
   },
 }
 
@@ -279,9 +241,12 @@ async function buildEnglish(zhObj) {
     try { return JSON.parse(cached) } catch {}
   }
 
-  // Deep-clone the zh object as starting point
+  // Deep-clone the zh object as starting point, excluding keys with static EN translations
+  const zhForTranslation = Object.fromEntries(
+    Object.entries(zhObj).filter(([k]) => !['photos', 'videos', 'socials'].includes(k))
+  )
   const enObj   = JSON.parse(JSON.stringify(zhObj))
-  const entries = collectStrings(zhObj)
+  const entries = collectStrings(zhForTranslation)
 
   // Translate in parallel batches of 8 to avoid flooding the API
   const BATCH = 8
@@ -293,6 +258,10 @@ async function buildEnglish(zhObj) {
 
   // Fix hero name: always "Angel" in English
   enObj.hero.name = 'Angel'
+  // Merge static English translations for photos/videos/socials
+  enObj.photos  = i18n.en.photos
+  enObj.videos  = i18n.en.videos
+  enObj.socials = i18n.en.socials
 
   localStorage.setItem(cacheKey, JSON.stringify(enObj))
   return enObj
@@ -314,6 +283,16 @@ createApp({
       if (lang.value === 'en' && enCache.value) return enCache.value
       return i18n.zh
     })
+
+    const photos = computed(() =>
+      photosMeta.map((m, i) => ({ ...m, alt: t.value.photos[i] }))
+    )
+    const videos = computed(() =>
+      videosMeta.map((m, i) => ({ ...m, ...t.value.videos[i] }))
+    )
+    const socials = computed(() =>
+      socialsMeta.map((m, i) => ({ ...m, icon: m.icon + t.value.socials[i].label, name: t.value.socials[i].name }))
+    )
 
     async function toggleLang() {
       if (lang.value === 'zh') {
@@ -415,8 +394,8 @@ createApp({
     const lightbox = ref({ open: false, index: 0 })
     function openLightbox(i)  { lightbox.value = { open: true, index: i } }
     function closeLightbox()  { lightbox.value.open = false }
-    function lightboxPrev()   { lightbox.value.index = (lightbox.value.index - 1 + photos.length) % photos.length }
-    function lightboxNext()   { lightbox.value.index = (lightbox.value.index + 1) % photos.length }
+    function lightboxPrev()   { lightbox.value.index = (lightbox.value.index - 1 + photos.value.length) % photos.value.length }
+    function lightboxNext()   { lightbox.value.index = (lightbox.value.index + 1) % photos.value.length }
 
     // Keyboard nav for lightbox
     function onKeydown(e) {
